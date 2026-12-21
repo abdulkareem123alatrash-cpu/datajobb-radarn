@@ -16,7 +16,7 @@ JobSearch API → fetch_jobs.py → data/raw/*.json → load_to_db.py → SQLite
 - [x] **Step 1 – Ingestion:** fetch job ads from the API and save the raw data
 - [x] **Step 2 – Storage:** load the ads into a SQLite database
 - [x] **Step 3 – Transformation:** extract skills and count them per week and city with SQL
-- [ ] **Step 4 – Automation:** run the pipeline daily with GitHub Actions
+- [x] **Step 4 – Automation:** run the pipeline daily with GitHub Actions
 - [ ] **Step 5 – Dashboard:** a live web page on GitHub Pages
 - [ ] **Step 6 – Data quality:** tests and alerts when the data looks wrong
 
@@ -24,10 +24,30 @@ JobSearch API → fetch_jobs.py → data/raw/*.json → load_to_db.py → SQLite
 
 ```bash
 pip install -r requirements.txt
+python src/pipeline.py      # runs all steps below in order
+```
+
+Or one step at a time:
+
+```bash
 python src/fetch_jobs.py    # 1. fetch today's ads  -> data/raw/YYYY-MM-DD.json
 python src/load_to_db.py    # 2. load them into SQL -> data/jobs.db
 python src/extract_skills.py # 3. find skills in the ad texts + build SQL views
+python src/export_summary.py # 4. export results -> docs/data/
 ```
+
+## Automation
+
+A [GitHub Actions workflow](.github/workflows/daily-pipeline.yml) runs the whole pipeline every morning at 05:17 UTC on GitHub's servers and commits the results:
+
+| File | Content | In git? |
+|---|---|---|
+| `data/raw/*.json` | Raw API responses | No – can be re-created |
+| `data/jobs.db` | SQLite database | No – can be re-created |
+| `docs/data/summary.json` | Today's snapshot: skills, skill pairs, regions, employers | Yes |
+| `docs/data/history.csv` | One row per day and skill – the trend over time | Yes |
+
+The workflow can also be started by hand under **Actions → Daily pipeline → Run workflow**.
 
 Example SQL questions are in [`sql/example_queries.sql`](sql/example_queries.sql).
 
@@ -75,4 +95,6 @@ SELECT * FROM v_skill_by_region WHERE region LIKE 'Stockholm%';
 - **Skills are found in the free text with regular expressions**, because most ads leave the API's skill fields empty. The dictionary lives in [`src/skills.py`](src/skills.py) and is easy to extend.
 - **Swedish compound words are handled:** patterns like `\bpython` have no end boundary, so "Pythonutvecklare" matches, while ambiguous words (`scala`, `java`, `excel`) keep it to avoid false hits like "scalable", "JavaScript" or "excellent".
 - **Analysis lives in SQL views** ([`sql/views.sql`](sql/views.sql)): skill counts, skills per region, per week, and which skills appear together.
+- **Only small, aggregated results are versioned.** The history file grows by about 40 rows a day, while raw data would grow by tens of thousands.
+- **Re-runs are safe:** running the export twice on the same day replaces that day's rows instead of duplicating them.
 - **Skills live in their own table** (one row per ad and skill), so counting them is a simple `GROUP BY`.

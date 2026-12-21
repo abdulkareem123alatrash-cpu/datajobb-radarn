@@ -1,0 +1,51 @@
+# Step 4 – Automation: run the pipeline every morning on GitHub's servers.
+#
+# GitHub starts a fresh Linux machine, fetches the code, runs the pipeline
+# and commits the updated result files in docs/data/ back to the repo.
+
+name: Daily pipeline
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # Every day at 05:17 UTC (06:17 Swedish winter time)
+  workflow_dispatch:         # Adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write            # Allows the workflow to push the result files
+
+concurrency:
+  group: daily-pipeline      # Never run two pipelines at the same time
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run the pipeline
+        run: python src/pipeline.py
+
+      - name: Commit updated results
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Daily data update $(date -u +%F)"
+            git push
+          fi
