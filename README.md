@@ -1,5 +1,7 @@
 # Datajobb-radarn 📡
 
+[![Tests](https://github.com/abdulkareem123alatrash-cpu/datajobb-radarn/actions/workflows/tests.yml/badge.svg)](https://github.com/abdulkareem123alatrash-cpu/datajobb-radarn/actions/workflows/tests.yml) [![Daily pipeline](https://github.com/abdulkareem123alatrash-cpu/datajobb-radarn/actions/workflows/daily-pipeline.yml/badge.svg)](https://github.com/abdulkareem123alatrash-cpu/datajobb-radarn/actions/workflows/daily-pipeline.yml)
+
 A data pipeline that collects data-related job ads in Sweden every day and shows which skills employers ask for most.
 
 **👉 Live dashboard: [abdulkareem123alatrash-cpu.github.io/datajobb-radarn](https://abdulkareem123alatrash-cpu.github.io/datajobb-radarn/)**
@@ -20,7 +22,7 @@ JobSearch API → fetch_jobs.py → data/raw/*.json → load_to_db.py → SQLite
 - [x] **Step 3 – Transformation:** extract skills and count them per week and city with SQL
 - [x] **Step 4 – Automation:** run the pipeline daily with GitHub Actions
 - [x] **Step 5 – Dashboard:** a live web page on GitHub Pages
-- [ ] **Step 6 – Data quality:** tests and alerts when the data looks wrong
+- [x] **Step 6 – Data quality:** tests and alerts when the data looks wrong
 
 ## Run it yourself
 
@@ -73,6 +75,29 @@ ad_id (FK), skill, category
 ```
 
 `first_seen` and `last_seen` record when an ad first appeared and when it was last listed, so we can later measure how long ads stay open.
+
+## Data quality and testing
+
+**Quality checks run inside the pipeline** ([`src/quality_checks.py`](src/quality_checks.py)). An *error* stops the pipeline before anything is saved, so a bad day can never overwrite good data; a *warning* lets it continue but shows up as a yellow annotation on GitHub.
+
+| Check | Type | Catches |
+|---|---|---|
+| At least 30 open ads | Error | The API failed or returned nothing |
+| Not more than 50% fewer ads than the last run | Warning | A partial or broken fetch |
+| Data is from today | Error | A stale run |
+| Every ad has a headline; few miss employer/region | Error / Warning | Changes in the API's format |
+| No ads published in the future | Error | Broken dates |
+| Every skill mention belongs to an ad | Error | Broken joins |
+| At least 50% of ads mention a skill | Error | A broken skill dictionary or regex |
+| `summary.json` is valid and complete | Error | A dashboard that would break |
+| `history.csv` has no git conflict markers, a valid header and one row per date and skill | Error | Corrupt history (this happened once, so now it is tested) |
+
+**Unit and integration tests** ([`tests/`](tests/), 35 tests with pytest) cover the skill regexes (including Swedish compound words and false matches like "JavaScript" ≠ Java), the junior rule, idempotent loading, the database migration and the quality checks themselves. They run on every push ([Tests workflow](.github/workflows/tests.yml)) and before every daily run.
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
 
 ## Dashboard
 

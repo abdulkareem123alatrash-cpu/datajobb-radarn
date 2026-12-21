@@ -164,7 +164,7 @@ def main() -> None:
 
     print(f"Exported snapshot {snapshot}: {summary['total_ads']} open ads "
           f"({summary['junior_total']} junior), {len(summary['skills'])} skills "
-          f"-> {OUT_DIR.relative_to(ROOT)}")
+          f"-> {OUT_DIR.relative_to(ROOT) if OUT_DIR.is_relative_to(ROOT) else OUT_DIR}")
 
 
 if __name__ == "__main__":

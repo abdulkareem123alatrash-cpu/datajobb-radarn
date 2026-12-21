@@ -33,9 +33,12 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
-      - name: Run the pipeline
+      - name: Run the tests first
+        run: pytest -q
+
+      - name: Run the pipeline (includes data quality checks)
         run: python src/pipeline.py
 
       - name: Commit updated results

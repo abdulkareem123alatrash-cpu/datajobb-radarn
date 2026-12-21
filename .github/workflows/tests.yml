@@ -1,0 +1,37 @@
+# Step 6 – Continuous Integration (CI): run the tests on every push.
+#
+# If you push code that breaks something, this workflow turns red
+# and GitHub emails you – before the broken code runs in the daily pipeline.
+
+name: Tests
+
+on:
+  push:
+    paths-ignore:
+      - "docs/data/**"     # the robot's daily data commits don't need testing
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest -v
