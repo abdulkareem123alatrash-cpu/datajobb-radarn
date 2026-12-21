@@ -1,0 +1,39 @@
+date,skill,category,ads,total_ads
+2026-12-21,AI,Concept,88,174
+2026-12-21,AWS,Cloud,33,174
+2026-12-21,Airflow,Data platform,18,174
+2026-12-21,Azure,Cloud,58,174
+2026-12-21,Azure Data Factory,Data platform,14,174
+2026-12-21,C#,Language,8,174
+2026-12-21,C++,Language,3,174
+2026-12-21,CI/CD,DevOps,60,174
+2026-12-21,Data modelling,Concept,63,174
+2026-12-21,Databricks,Data platform,41,174
+2026-12-21,Docker,DevOps,19,174
+2026-12-21,ETL/ELT,Concept,33,174
+2026-12-21,Excel,BI,7,174
+2026-12-21,GCP,Cloud,36,174
+2026-12-21,Git,DevOps,43,174
+2026-12-21,Java,Language,13,174
+2026-12-21,JavaScript,Language,9,174
+2026-12-21,Kafka,Data platform,18,174
+2026-12-21,Kubernetes,DevOps,30,174
+2026-12-21,Linux,DevOps,7,174
+2026-12-21,Machine learning,Concept,36,174
+2026-12-21,Microsoft Fabric,Data platform,29,174
+2026-12-21,Oracle,Database,2,174
+2026-12-21,PostgreSQL,Database,6,174
+2026-12-21,Power BI,BI,47,174
+2026-12-21,Python,Language,99,174
+2026-12-21,Qlik,BI,12,174
+2026-12-21,SAS,Language,2,174
+2026-12-21,SQL,Language,110,174
+2026-12-21,SQL Server,Database,13,174
+2026-12-21,SSIS,Data platform,3,174
+2026-12-21,Scala,Language,12,174
+2026-12-21,Snowflake,Data platform,24,174
+2026-12-21,Spark,Data platform,41,174
+2026-12-21,Synapse,Data platform,12,174
+2026-12-21,Tableau,BI,9,174
+2026-12-21,Terraform,DevOps,24,174
+2026-12-21,dbt,Data platform,33,174

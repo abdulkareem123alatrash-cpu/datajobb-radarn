@@ -1,0 +1,182 @@
+/* ---------- Colours: light mode (default) ---------- */
+:root {
+  color-scheme: light;
+  --bg:             #f6f6f4;
+  --surface:        #ffffff;
+  --border:         #e4e4e0;
+  --text-primary:   #191919;
+  --text-secondary: #666666;
+  --grid:           #ececea;
+  --track:          #f0f0ee;
+  --accent:         #257de0;
+  /* Fixed series order for the trend lines (never reordered) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+}
+
+/* ---------- Colours: dark mode (follows the computer's setting) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg:             #111111;
+    --surface:        #191919;
+    --border:         #2c2c2c;
+    --text-primary:   #efefef;
+    --text-secondary: #9c9c9c;
+    --grid:           #2a2a2a;
+    --track:          #232323;
+    --accent:         #338ced;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+    --series-5: #e24d8b;
+  }
+}
+
+/* ---------- Layout ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+a { color: var(--accent); }
+
+.hero { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 8px; font-weight: 600; color: var(--text-secondary); }
+h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
+.lead { margin: 0 0 12px; max-width: 65ch; color: var(--text-secondary); font-size: 1.05rem; }
+.updated { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+
+/* ---------- Key number tiles ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tile-label { font-size: 0.85rem; color: var(--text-secondary); }
+.tile-value { font-size: 1.6rem; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile-note  { font-size: 0.85rem; color: var(--text-secondary); }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.card-head { margin-bottom: 14px; }
+h2 { margin: 0; font-size: 1.1rem; }
+.card-sub { margin: 2px 0 0; font-size: 0.9rem; color: var(--text-secondary); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.two-col .card { margin-bottom: 0; }
+.two-col .bar-row { grid-template-columns: minmax(90px, 50%) 1fr 36px; }
+
+/* ---------- Category filter buttons ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.filters button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--surface);
+}
+
+/* ---------- Horizontal bar charts ---------- */
+.bars { display: flex; flex-direction: column; gap: 2px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 32%) 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;           /* taller hit area than the bar itself */
+  font-size: 0.9rem;
+}
+.bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 14px; background: var(--track); border-radius: 0 4px 4px 0; }
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0;  /* rounded at the data end only */
+  transition: width 0.4s ease;
+}
+.bar-row:hover .bar-fill { filter: brightness(1.12); }
+.bar-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+/* ---------- Trend chart ---------- */
+.trend-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.trend-svg .grid line { stroke: var(--grid); }
+.trend-svg .axis text { fill: var(--text-secondary); font-size: 12px; }
+.trend-svg .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.trend-svg .crosshair { stroke: var(--text-secondary); stroke-dasharray: 3 3; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 0.85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+.empty-note {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+/* ---------- Tooltip ---------- */
+.tooltip {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--text-primary);
+  color: var(--surface);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-width: 260px;
+}
+.tooltip .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: 32px; font-size: 0.85rem; color: var(--text-secondary); }
+.footer p { margin: 4px 0; }

@@ -2,13 +2,15 @@
 
 A data pipeline that collects data-related job ads in Sweden every day and shows which skills employers ask for most.
 
+**👉 Live dashboard: [abdulkareem123alatrash-cpu.github.io/datajobb-radarn](https://abdulkareem123alatrash-cpu.github.io/datajobb-radarn/)**
+
 Data source: [Arbetsförmedlingen JobSearch API](https://jobtechdev.se/en/components/jobsearch) (open data, CC0, no API key needed).
 
 ## Architecture
 
 ```
-JobSearch API → fetch_jobs.py → data/raw/*.json → load_to_db.py → SQLite → extract_skills.py → SQL views → (dashboard)
-    source         ingestion       raw storage        storage                 transformation      analysis     step 5
+JobSearch API → fetch_jobs.py → data/raw/*.json → load_to_db.py → SQLite → extract_skills.py → SQL views → export_summary.py → docs/ (GitHub Pages)
+    source         ingestion       raw storage        storage                 transformation      analysis        export              dashboard
 ```
 
 ## Roadmap
@@ -17,7 +19,7 @@ JobSearch API → fetch_jobs.py → data/raw/*.json → load_to_db.py → SQLite
 - [x] **Step 2 – Storage:** load the ads into a SQLite database
 - [x] **Step 3 – Transformation:** extract skills and count them per week and city with SQL
 - [x] **Step 4 – Automation:** run the pipeline daily with GitHub Actions
-- [ ] **Step 5 – Dashboard:** a live web page on GitHub Pages
+- [x] **Step 5 – Dashboard:** a live web page on GitHub Pages
 - [ ] **Step 6 – Data quality:** tests and alerts when the data looks wrong
 
 ## Run it yourself
@@ -71,6 +73,20 @@ ad_id (FK), skill, category
 ```
 
 `first_seen` and `last_seen` record when an ad first appeared and when it was last listed, so we can later measure how long ads stay open.
+
+## Dashboard
+
+The dashboard in [`docs/`](docs/) is plain HTML, CSS and JavaScript with no libraries. It reads `docs/data/summary.json` and `docs/data/history.csv`, and is served by GitHub Pages, so it updates by itself every time the daily pipeline commits new data.
+
+It shows the key numbers, the most requested skills (filterable by category), the trend over time, skills that appear together, and where the jobs are. It supports light and dark mode and works on phones.
+
+To preview it locally (browsers block reading data files from `file://`):
+
+```bash
+cd docs
+python -m http.server 8000
+# open http://localhost:8000
+```
 
 ## Example questions the views answer
 
