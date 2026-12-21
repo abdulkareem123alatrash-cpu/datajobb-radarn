@@ -24,5 +24,13 @@ CREATE TABLE IF NOT EXISTS ad_skills (
     PRIMARY KEY (ad_id, skill, requirement)
 );
 
+-- Step 3: skills found in the ad text (rebuilt by extract_skills.py)
+CREATE TABLE IF NOT EXISTS skill_mentions (
+    ad_id     TEXT NOT NULL REFERENCES ads(ad_id),
+    skill     TEXT NOT NULL,
+    category  TEXT NOT NULL,
+    PRIMARY KEY (ad_id, skill)
+);
+
 CREATE INDEX IF NOT EXISTS idx_ads_published ON ads (published_at);
 CREATE INDEX IF NOT EXISTS idx_skills_skill  ON ad_skills (skill);
