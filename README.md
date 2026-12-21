@@ -78,7 +78,7 @@ ad_id (FK), skill, category
 
 The dashboard in [`docs/`](docs/) is plain HTML, CSS and JavaScript with no libraries. It reads `docs/data/summary.json` and `docs/data/history.csv`, and is served by GitHub Pages, so it updates by itself every time the daily pipeline commits new data.
 
-It shows the key numbers, the most requested skills (filterable by category), the trend over time, skills that appear together, and where the jobs are. It supports light and dark mode and works on phones.
+It shows the key numbers, the most requested skills (filterable by category, for all ads or junior ads only), a list of open junior jobs with links, the trend over time, skills that appear together, and where the jobs are. It supports light and dark mode and works on phones.
 
 To preview it locally (browsers block reading data files from `file://`):
 
@@ -87,6 +87,19 @@ cd docs
 python -m http.server 8000
 # open http://localhost:8000
 ```
+
+## Junior jobs
+
+An ad is marked as junior (`ads.is_junior = 1`) when:
+
+1. the headline contains words like *junior, trainee, graduate, nyexaminerad* or *entry level*, **or**
+2. the employer states that no experience is required (`experience_required = false` in the API),
+
+**unless** the headline contains *senior, lead, principal, arkitekt/architect, chef, manager* or *expert*.
+
+The dashboard shows which skills junior ads ask for, and lists the open junior jobs by region with a link to each ad.
+
+Older databases get the two new columns automatically through a small migration in `load_to_db.py` (`ALTER TABLE ... ADD COLUMN`).
 
 ## Example questions the views answer
 
@@ -98,6 +111,7 @@ SELECT * FROM v_skill_by_region WHERE region LIKE 'Stockholm%';
 
 ## Known limitations
 
+- Junior detection is rule-based: an ad that says "1–2 years of experience" only in the text may be missed.
 - Keyword matching cannot tell "required" from "nice to have", or "we do NOT use X".
 - Very short or ambiguous names (R, Go) are left out to avoid false matches.
 - The API returns at most ~2,100 hits per search term.

@@ -10,6 +10,7 @@ Run:
 """
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -17,6 +18,28 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
 DB_FILE = ROOT / "data" / "jobs.db"
 SCHEMA_FILE = ROOT / "sql" / "schema.sql"
+
+
+# Words in the headline that mark a junior / entry-level job
+JUNIOR_WORDS = re.compile(
+    r"\bjunior|\btrainee|\bgraduate|nyexaminerad|nyutexaminerad|nyexad"
+    r"|entry[- ]level|första jobb|\bjr\b",
+    re.IGNORECASE,
+)
+# Words that mean the job is NOT junior, even if no experience is required
+SENIOR_WORDS = re.compile(
+    r"\bsenior|\blead\b|\bprincipal|arkitekt|architect|\bchef\b|chief|manager|head of|expert",
+    re.IGNORECASE,
+)
+
+
+def is_junior(headline: str, experience_required) -> bool:
+    """A job counts as junior if the headline says so, or if no experience
+    is required - unless the headline clearly describes a senior role."""
+    headline = headline or ""
+    if SENIOR_WORDS.search(headline):
+        return False
+    return bool(JUNIOR_WORDS.search(headline)) or experience_required is False
 
 
 def get(obj: dict, *keys):
@@ -42,6 +65,8 @@ def ad_to_row(ad: dict, seen_date: str) -> dict:
         "deadline": ad.get("application_deadline"),
         "url": ad.get("webpage_url"),
         "description": get(ad, "description", "text"),
+        "experience_required": ad.get("experience_required"),
+        "is_junior": int(is_junior(ad.get("headline"), ad.get("experience_required"))),
         "seen": seen_date,
     }
 
@@ -59,16 +84,30 @@ def ad_to_skills(ad: dict) -> list[tuple]:
 
 UPSERT_AD = """
 INSERT INTO ads (ad_id, headline, employer, occupation, municipality, region,
-                 published_at, deadline, url, description, first_seen, last_seen)
+                 published_at, deadline, url, description,
+                 experience_required, is_junior, first_seen, last_seen)
 VALUES (:ad_id, :headline, :employer, :occupation, :municipality, :region,
-        :published_at, :deadline, :url, :description, :seen, :seen)
+        :published_at, :deadline, :url, :description,
+        :experience_required, :is_junior, :seen, :seen)
 ON CONFLICT (ad_id) DO UPDATE SET
     headline    = excluded.headline,
+    experience_required = excluded.experience_required,
+    is_junior   = excluded.is_junior,
     deadline    = excluded.deadline,
     description = excluded.description,
     first_seen  = MIN(ads.first_seen, excluded.first_seen),
     last_seen   = MAX(ads.last_seen,  excluded.last_seen);
 """
+
+
+def add_missing_columns(conn) -> None:
+    """Databases created before the junior feature lack two columns.
+    Add them, so an old database keeps working (a small "migration")."""
+    existing = {row[1] for row in conn.execute("PRAGMA table_info(ads)")}
+    if "experience_required" not in existing:
+        conn.execute("ALTER TABLE ads ADD COLUMN experience_required INTEGER")
+    if "is_junior" not in existing:
+        conn.execute("ALTER TABLE ads ADD COLUMN is_junior INTEGER NOT NULL DEFAULT 0")
 
 
 def main() -> None:
@@ -79,6 +118,7 @@ def main() -> None:
 
     conn = sqlite3.connect(DB_FILE)
     conn.executescript(SCHEMA_FILE.read_text(encoding="utf-8"))
+    add_missing_columns(conn)
 
     for path in raw_files:
         seen_date = path.stem  # The file name is the date, e.g. 2026-12-21
@@ -92,8 +132,9 @@ def main() -> None:
 
     conn.commit()
 
-    total = conn.execute("SELECT COUNT(*) FROM ads").fetchone()[0]
-    print(f"\nDone! The database now holds {total} unique ads ({DB_FILE.name}).")
+    total, juniors = conn.execute("SELECT COUNT(*), SUM(is_junior) FROM ads").fetchone()
+    print(f"\nDone! The database now holds {total} unique ads, "
+          f"{juniors or 0} of them junior ({DB_FILE.name}).")
     conn.close()
 
 

@@ -86,6 +86,9 @@ function drawTiles(summary) {
     document.getElementById("tile-skill").textContent = top.skill;
     document.getElementById("tile-skill-note").textContent = `i ${top.share_pct} % av annonserna`;
   }
+  document.getElementById("tile-junior").textContent = numberFormat.format(summary.junior_total ?? 0);
+  document.getElementById("tile-junior-note").textContent = `av ${summary.total_ads} öppna annonser`;
+
   if (region) {
     document.getElementById("tile-region").textContent = region.region;
     document.getElementById("tile-region-note").textContent = `${region.ads} öppna annonser`;
@@ -95,25 +98,45 @@ function drawTiles(summary) {
 // ---------- Skill ranking with category filter ----------
 
 function drawSkills(summary) {
+  const scopeBox = document.getElementById("scope-toggle");
   const filterBox = document.getElementById("category-filters");
   const barBox = document.getElementById("skill-bars");
+  const subtitle = document.getElementById("skills-sub");
   const categories = ["Alla", ...new Set(summary.skills.map((s) => s.category))];
 
-  function render(category) {
-    const skills = summary.skills
-      .filter((s) => category === "Alla" || s.category === category)
+  // The current choices; render() draws the chart from them
+  const state = { scope: "all", category: "Alla" };
+
+  function render() {
+    const junior = state.scope === "junior";
+    const source = junior ? (summary.junior_skills || []) : summary.skills;
+    const total = junior ? summary.junior_total : summary.total_ads;
+
+    subtitle.textContent = junior
+      ? `Andel av de ${total} juniora annonserna som nämner kompetensen`
+      : "Andel av öppna annonser som nämner kompetensen";
+
+    const skills = source
+      .filter((s) => state.category === "Alla" || s.category === state.category)
       .slice(0, 15);
 
-    drawBars(barBox, skills.map((s) => ({
-      label: s.skill,
-      value: s.share_pct,
-      display: `${s.share_pct} %`,
-      tip: `<strong>${s.skill}</strong> (${s.category})<br>` +
-           `${s.ads} av ${summary.total_ads} annonser`,
-    })));
+    if (skills.length === 0) {
+      barBox.replaceChildren(el("div", "empty-note", "Inga träffar för det här urvalet just nu."));
+    } else {
+      drawBars(barBox, skills.map((s) => ({
+        label: s.skill,
+        value: s.share_pct,
+        display: `${s.share_pct} %`,
+        tip: `<strong>${s.skill}</strong> (${s.category})<br>` +
+             `${s.ads} av ${total} ${junior ? "juniora " : ""}annonser`,
+      })));
+    }
 
     for (const button of filterBox.children) {
-      button.setAttribute("aria-pressed", button.dataset.category === category);
+      button.setAttribute("aria-pressed", button.dataset.category === state.category);
+    }
+    for (const button of scopeBox.children) {
+      button.setAttribute("aria-pressed", button.dataset.scope === state.scope);
     }
   }
 
@@ -121,10 +144,68 @@ function drawSkills(summary) {
     const button = el("button", "", category);
     button.type = "button";
     button.dataset.category = category;
-    button.addEventListener("click", () => render(category));
+    button.addEventListener("click", () => { state.category = category; render(); });
     filterBox.append(button);
   }
-  render("Alla");
+  for (const button of scopeBox.children) {
+    button.addEventListener("click", () => { state.scope = button.dataset.scope; render(); });
+  }
+  render();
+}
+
+// ---------- Junior job list ----------
+
+function drawJuniorJobs(summary) {
+  const list = document.getElementById("junior-list");
+  const select = document.getElementById("junior-region");
+  const ads = summary.junior_ads || [];
+  const regionName = (r) => r || "Okänt län";
+
+  // Fill the region drop-down with the regions that have junior jobs
+  const regions = [...new Set(ads.map((a) => regionName(a.region)))].sort((a, b) => a.localeCompare(b, "sv"));
+  select.replaceChildren(new Option(`Alla (${ads.length})`, "Alla"));
+  for (const region of regions) {
+    const count = ads.filter((a) => regionName(a.region) === region).length;
+    select.append(new Option(`${region} (${count})`, region));
+  }
+
+  function render() {
+    const chosen = select.value;
+    const shown = ads.filter((a) => chosen === "Alla" || regionName(a.region) === chosen);
+    list.replaceChildren();
+
+    if (shown.length === 0) {
+      list.append(el("li", "empty-note", "Inga juniora annonser just nu."));
+      return;
+    }
+
+    for (const ad of shown) {
+      const item = el("li");
+      const info = el("div");
+
+      // textContent (not innerHTML) so text from the ads can never run as code
+      const title = el("a", "job-title", ad.headline || "Utan rubrik");
+      if (ad.url && ad.url.startsWith("https://")) {
+        title.href = ad.url;
+        title.target = "_blank";
+        title.rel = "noopener";
+      }
+      const place = ad.municipality || regionName(ad.region);
+      info.append(title, el("div", "job-meta", [ad.employer, place].filter(Boolean).join(" · ")));
+
+      const deadline = ad.deadline ? `Sista dag ${dateFormat.format(new Date(ad.deadline))}` : "";
+      item.append(info, el("span", "job-deadline", deadline));
+      list.append(item);
+    }
+
+    if (summary.junior_total > ads.length && chosen === "Alla") {
+      list.append(el("li", "job-more",
+        `Visar de ${ads.length} senaste av ${summary.junior_total} juniora annonser.`));
+    }
+  }
+
+  select.addEventListener("change", render);
+  render();
 }
 
 // ---------- Skill pairs and regions ----------
@@ -276,6 +357,7 @@ async function main() {
 
     drawTiles(summary);
     drawSkills(summary);
+    drawJuniorJobs(summary);
     drawTrend(history, summary);
     drawPairs(summary);
 

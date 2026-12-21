@@ -33,6 +33,11 @@
         <span class="tile-note" id="tile-skill-note"></span>
       </div>
       <div class="tile">
+        <span class="tile-label">Juniora jobb</span>
+        <span class="tile-value" id="tile-junior">–</span>
+        <span class="tile-note" id="tile-junior-note"></span>
+      </div>
+      <div class="tile">
         <span class="tile-label">Flest annonser</span>
         <span class="tile-value" id="tile-region">–</span>
         <span class="tile-note" id="tile-region-note"></span>
@@ -43,10 +48,29 @@
     <section class="card">
       <div class="card-head">
         <h2>Mest efterfrågade kompetenser</h2>
-        <p class="card-sub">Andel av öppna annonser som nämner kompetensen</p>
+        <p class="card-sub" id="skills-sub">Andel av öppna annonser som nämner kompetensen</p>
+      </div>
+      <div class="segmented" id="scope-toggle" role="group" aria-label="Vilka annonser">
+        <button type="button" data-scope="all" aria-pressed="true">Alla annonser</button>
+        <button type="button" data-scope="junior" aria-pressed="false">Bara juniora</button>
       </div>
       <div class="filters" id="category-filters" role="group" aria-label="Filtrera på kategori"></div>
       <div class="bars" id="skill-bars"></div>
+    </section>
+
+    <!-- Junior jobs -->
+    <section class="card" id="junior-section">
+      <div class="card-head card-head-row">
+        <div>
+          <h2>Juniora jobb just nu</h2>
+          <p class="card-sub">Rubriken säger junior, trainee eller nyexaminerad – eller så krävs ingen erfarenhet</p>
+        </div>
+        <label class="select-label">
+          Län
+          <select id="junior-region"></select>
+        </label>
+      </div>
+      <ul class="job-list" id="junior-list"></ul>
     </section>
 
     <!-- Trend over time -->

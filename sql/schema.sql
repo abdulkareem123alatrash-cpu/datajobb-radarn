@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS ads (
     deadline         TEXT,
     url              TEXT,
     description      TEXT,
+    experience_required INTEGER,         -- 1 = yes, 0 = no, NULL = not stated
+    is_junior        INTEGER NOT NULL DEFAULT 0,  -- 1 = junior / entry-level job
     first_seen       TEXT NOT NULL,      -- The day we first fetched the ad
     last_seen        TEXT NOT NULL       -- The latest day the ad was still listed
 );
