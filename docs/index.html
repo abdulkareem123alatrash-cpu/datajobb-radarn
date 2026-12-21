@@ -1,584 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SYR Butik – Enkelt & Proffsigt</title>
-  <meta name="description" content="En modern, snabb och enkel e‑handelsmall på svenska. Lägg till produkter, ta emot beställningar och guida kunder tydligt." />
-  <style>
-    :root{
-      --bg:#0f172a;          /* slate-900 */
-      --panel:#0b1225;       /* mörk panel */
-      --card:#111936;        /* kortbakgrund */
-      --muted:#94a3b8;       /* text sekundär */
-      --text:#e2e8f0;        /* text primär */
-      --brand:#22c55e;       /* grön accent */
-      --brand-2:#16a34a;
-      --danger:#ef4444;
-      --shadow: 0 10px 30px rgba(0,0,0,.45);
-      --radius: 16px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;background: radial-gradient(1200px 600px at 10% -10%,#22316420,transparent 60%),linear-gradient(#0b1225,#0f172a 30% 70%,#0b1225);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Noto Sans","Helvetica Neue","Arial","Apple Color Emoji","Segoe UI Emoji";}
-    a{color:inherit;text-decoration:none}
-    .container{width:min(1200px,92vw);margin-inline:auto}
-    header{
-      position:sticky;top:0;z-index:10;
-      backdrop-filter:saturate(1.2) blur(10px);
-      background:linear-gradient(#0b1225cc,#0b1225aa);
-      border-bottom:1px solid #ffffff14;
-    }
-    .nav{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
-    .logo{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff, #7dd3fc 40%, #22c55e 75%);box-shadow:inset 0 0 20px #ffffff40, 0 10px 20px #00000040}
-    .nav-actions{display:flex;gap:10px;align-items:center}
-    .btn{border:0;border-radius:999px;padding:10px 16px;font-weight:600;background:#1f2937;color:#fff;cursor:pointer;transition:.2s transform,.2s background}
-    .btn:hover{transform:translateY(-1px)}
-    .btn-primary{background:linear-gradient(180deg,var(--brand),var(--brand-2));box-shadow:0 6px 16px #22c55e22}
-    .btn-ghost{background:#111827}
-    .btn-danger{background:linear-gradient(180deg,#f87171,#ef4444)}
-
-    /* Hero */
-    .hero{padding:46px 0 24px}
-    .hero .inner{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
-    .hero h1{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0}
-    .hero p{color:var(--muted);margin:12px 0 18px}
-    .hero-card{background:linear-gradient(180deg,#111936, #0c152e);border:1px solid #ffffff12;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-    .hero-img{aspect-ratio:16/10;border-radius:14px;background:radial-gradient(120px 90px at 30% 30%,#22c55e22,transparent 60%),linear-gradient(135deg,#0b1225,#111936);border:1px dashed #ffffff2a;display:grid;place-items:center;color:#ffffff70;font-weight:600}
-
-    /* Verktygsrad */
-    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
-    .search{flex:1;display:flex;align-items:center;background:#0b1225;border:1px solid #ffffff14;border-radius:999px;padding:8px 12px}
-    .search input{flex:1;background:transparent;border:0;outline:none;color:var(--text);padding:6px}
-    .select{appearance:none;background:#0b1225;border:1px solid #ffffff14;border-radius:999px;padding:10px 14px;color:var(--text)}
-
-    /* Rutnät */
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0 60px}
-    .card{background:linear-gradient(180deg,#111936,#0d1631);border:1px solid #ffffff12;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-    .thumb{aspect-ratio:4/3;background:#0b1225;display:block}
-    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .meta{padding:14px 14px 10px}
-    .title{font-weight:700;margin:0 0 6px}
-    .price{font-weight:700}
-    .muted{color:var(--muted)}
-    .actions{display:flex;gap:10px;padding:12px 14px 16px;margin-top:auto}
-
-    /* Kundvagn */
-    .cart-btn{position:relative}
-    .badge{position:absolute;top:-6px;right:-6px;background:var(--brand);color:#032214;border-radius:999px;font-size:12px;padding:2px 6px;border:1px solid #0b1225}
-    .overlay{position:fixed;inset:0;background:#00000080;opacity:0;pointer-events:none;transition:.2s}
-    .overlay.show{opacity:1;pointer-events:auto}
-    aside.cart{position:fixed;right:-420px;top:0;height:100%;width:min(420px,92vw);background:#0c142b;border-left:1px solid #ffffff14;box-shadow:var(--shadow);transition:right .25s;display:flex;flex-direction:column}
-    aside.cart.show{right:0}
-    .cart header{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #ffffff14}
-    .cart .items{flex:1;overflow:auto;padding:12px}
-    .cart .item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:#0b1225;border:1px solid #ffffff12;border-radius:12px;padding:8px;margin-bottom:10px}
-    .cart .item img{width:64px;height:64px;border-radius:8px;object-fit:cover}
-    .qty{display:flex;align-items:center;gap:8px}
-    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid #ffffff1a;background:#0f172a;color:#fff}
-    .cart footer{padding:16px;border-top:1px solid #ffffff14;background:#0b1225}
-    .row{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
-
-    /* Sektioner */
-    section{scroll-margin-top:80px}
-    .section-title{font-size:22px;margin:0 0 8px}
-
-    footer.site{border-top:1px solid #ffffff14;background:#0b1225;padding:30px 0;color:var(--muted)}
-    footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
-    footer h4{margin:0 0 8px;color:var(--text)}
-    footer ul{list-style:none;padding:0;margin:0}
-    footer li{margin:8px 0}
-
-    /* Responsivitet */
-    @media (max-width: 900px){
-      .hero .inner{grid-template-columns:1fr}
-      .grid{grid-template-columns:repeat(2,1fr)}
-    }
-    @media (max-width: 580px){
-      .grid{grid-template-columns:1fr}
-      .nav .brand span{display:none}
-      .toolbar{flex-direction:column;align-items:stretch}
-    }
-  /* --- SYR extra styles --- */
-    .rating{display:flex;align-items:center;gap:6px;margin-top:6px}
-    .star{font-size:16px}
-    .pay-methods{display:flex;gap:8px;flex-wrap:wrap}
-    .pill{border:1px solid #ffffff22;padding:8px 12px;border-radius:999px;cursor:pointer;background:#0f172a}
-    .pill.active{outline:2px solid var(--brand)}
-    .sheet{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:.2s}
-    .sheet.show{pointer-events:auto;opacity:1}
-    .sheet .panel{width:min(640px,92vw);background:#0c142b;border:1px solid #ffffff14;border-radius:16px;box-shadow:var(--shadow);padding:16px}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .form-grid .full{grid-column:1\/ -1}
-    input,textarea{background:#0b1225;border:1px solid #ffffff14;border-radius:12px;color:var(--text);padding:10px;width:100%}
-    .chat-fab{position:fixed;right:18px;bottom:18px;z-index:20}
-    .chat{position:fixed;right:18px;bottom:76px;width:min(360px,90vw);background:#0c142b;border:1px solid #ffffff14;border-radius:14px;box-shadow:var(--shadow);display:none;flex-direction:column;max-height:60vh}
-    .chat.show{display:flex}
-    .chat header{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #ffffff14}
-    .chat .messages{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
-    .msg{background:#0b1225;border:1px solid #ffffff14;border-radius:12px;padding:8px;max-width:80%}
-    .me{align-self:flex-end}
-    .chat footer{display:flex;gap:6px;padding:10px;border-top:1px solid #ffffff14}
-  <\/style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datajobb-radarn – vilka kompetenser efterfrågas?</title>
+  <meta name="description" content="Daglig analys av vilka kompetenser som efterfrågas i svenska datajobb, baserad på Arbetsförmedlingens öppna data.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand" aria-label="Gå till startsidan">
-        <div class="logo" aria-hidden="true"></div>
-        <span>SYR Butik</span>
-      </a>
-      <nav class="nav-actions">
-        <a class="btn btn-ghost" href="#produkter">Produkter</a>
-        <a class="btn btn-ghost" href="#kontakt">Kontakt</a>
-        <button id="openCart" class="btn btn-primary cart-btn" aria-haspopup="dialog" aria-controls="cartPanel">
-          🛒 Kundvagn <span id="cartCount" class="badge" aria-live="polite">0</span>
-        </button>
-      </nav>
+  <main class="page">
+
+    <header class="hero">
+      <p class="eyebrow">📡 Datajobb-radarn</p>
+      <h1>Vilka kompetenser efterfrågas i svenska datajobb?</h1>
+      <p class="lead">
+        En automatisk pipeline hämtar varje morgon alla öppna annonser för data engineers,
+        dataanalytiker och BI-utvecklare från Arbetsförmedlingen och räknar vilka kompetenser som nämns.
+      </p>
+      <p class="updated" id="updated">Laddar data…</p>
+    </header>
+
+    <!-- Key numbers -->
+    <section class="tiles" aria-label="Nyckeltal">
+      <div class="tile">
+        <span class="tile-label">Öppna annonser</span>
+        <span class="tile-value" id="tile-ads">–</span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Mest efterfrågad</span>
+        <span class="tile-value" id="tile-skill">–</span>
+        <span class="tile-note" id="tile-skill-note"></span>
+      </div>
+      <div class="tile">
+        <span class="tile-label">Flest annonser</span>
+        <span class="tile-value" id="tile-region">–</span>
+        <span class="tile-note" id="tile-region-note"></span>
+      </div>
+    </section>
+
+    <!-- Skill ranking -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Mest efterfrågade kompetenser</h2>
+        <p class="card-sub">Andel av öppna annonser som nämner kompetensen</p>
+      </div>
+      <div class="filters" id="category-filters" role="group" aria-label="Filtrera på kategori"></div>
+      <div class="bars" id="skill-bars"></div>
+    </section>
+
+    <!-- Trend over time -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Trend över tid</h2>
+        <p class="card-sub">Andel annonser per dag för de fem största kompetenserna</p>
+      </div>
+      <div id="trend"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card">
+        <div class="card-head">
+          <h2>Kompetenser som hör ihop</h2>
+          <p class="card-sub">Par som nämns i samma annons</p>
+        </div>
+        <div class="bars" id="pair-bars"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Var finns jobben?</h2>
+          <p class="card-sub">Öppna annonser per län</p>
+        </div>
+        <div class="bars" id="region-bars"></div>
+      </section>
     </div>
-  </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container inner">
-        <div>
-          <h1>Starta försäljningen direkt med en <span style="background:linear-gradient(180deg,#fff,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent">proffsig & enkel</span> butik</h1>
-          <p>Den här sidan är byggd för klarhet: tydlig produktvisning, snabb kassa och mobilvänlig design. Byt logotyp, färger och produkter på några minuter.</p>
-          <div class="toolbar">
-            <label class="search" aria-label="Sök produkter">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="#94a3b8" stroke-width="2"/></svg>
-              <input id="search" type="search" placeholder="Sök efter produkt..." />
-            </label>
-            <select id="category" class="select" aria-label="Filtrera kategori">
-              <option value="">Alla kategorier</option>
-            </select>
-            <a class="btn btn-primary" href="#produkter">Bläddra produkter</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="hero-img"><span>SYR Butik<\/span><\/div>
-          <p class="muted" style="margin:10px 0 0">Tips: ersätt rutan ovan med en bild på dina bästsäljare eller ett erbjudande.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Produkter -->
-    <section id="produkter" class="container">
-      <h2 class="section-title">Produkter</h2>
-      <p class="muted">Lägg till, ändra eller ta bort produkter i listan längst ned i koden (PRODUCTS). Bilderna kan länkas från din egen bildmapp eller externa länkar.</p>
-      <div id="grid" class="grid" role="list"></div>
-    </section>
-
-    <!-- Kontakt / Info -->
-    <section id="kontakt" class="container" style="margin-bottom:80px">
-      <h2 class="section-title">Kontakt & Köpinformation</h2>
-      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px">
-        <div class="hero-card">
-          <h3 style="margin-top:0">Kontakta oss</h3>
-          <p class="muted">E‑post: <a href="mailto:info@example.com">info@example.com</a><br>Telefon: 070‑000 00 00<br>Org.nr: 000000‑0000</p>
-          <p class="muted">Adress: Exempelgatan 1, 111 11 Stockholm</p>
-        </div>
-        <div class="hero-card">
-          <h3 style="margin-top:0">Villkor (sammanfattning)</h3>
-          <ul>
-            <li>Frakt: 1–3 arbetsdagar inom Sverige.</li>
-            <li>Betalning: Kort/Swish/Faktura (koppla via betalpartner).</li>
-            <li>Ångerrätt: 14 dagar (konsument). 
-            <li>Integritet: Vi följer GDPR. </li>
-          </ul>
-          <p class="muted" style="font-size:13px">Tips: Lägg fullständiga <em>Köpvillkor</em>, <em>Integritetspolicy</em> och <em>Kontakt</em> som egna sidor innan lansering.</p>
-        </div>
-      </div>
-    </section>
+    <footer class="footer">
+      <p>
+        Data: <a href="https://jobtechdev.se/en/components/jobsearch">Arbetsförmedlingen JobSearch API</a> (öppna data, CC0).
+        Kompetenserna hittas med nyckelord i annonstexten, så siffrorna är en uppskattning.
+      </p>
+      <p>
+        Byggd med Python, SQLite, GitHub Actions och vanlig JavaScript ·
+        <a href="https://github.com/abdulkareem123alatrash-cpu/datajobb-radarn">Källkod på GitHub</a>
+      </p>
+    </footer>
   </main>
 
-  <!-- Footer -->
-  <footer class="site">
-    <div class="container cols">
-      <div>
-        <h4>SYR Butik</h4>
-        <p>En enkel och professionell e‑handelsmall. Byggd för att vara snabb, tydlig och mobilvänlig.</p>
-      </div>
-      <div>
-        <h4>Sidor</h4>
-        <ul>
-          <li><a href="#produkter">Produkter</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-          <li><a href="#" onclick="alert('Skapa en sida med Köpvillkor och länka hit.')">Köpvillkor</a></li>
-          <li><a href="#" onclick="alert('Skapa en sida med Integritetspolicy och länka hit.')">Integritetspolicy</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Nyhetsbrev</h4>
-        <p class="muted">(Exempel) Samla e‑postadresser med ett verktyg som Mailchimp.</p>
-        <button class="btn btn-primary" onclick="alert('Koppla ett riktigt formulär eller tjänst här!')">Prenumerera</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Cart Drawer -->
-  <div id="overlay" class="overlay" aria-hidden="true"></div>
-  <aside id="cartPanel" class="cart" role="dialog" aria-label="Kundvagn" aria-modal="true">
-    <header>
-      <strong>Kundvagn</strong>
-      <button class="btn" onclick="toggleCart(false)">Stäng</button>
-    </header>
-    <div class="items" id="cartItems"></div>
-    <footer>
-      <div class="row"><span>Delsumma</span><strong id="subtotal">0 kr</strong></div>
-      <div class="row"><span>Frakt</span><span class="muted">PostNord – betalas direkt till PostNord</span></div>
-      <div class="row"><span>Betalning<\/span>
-        <div class="pay-methods" id="payMethods">
-          <button class="pill" data-pay="swish">Swish<\/button>
-          <button class="pill" data-pay="revolut">Revolut<\/button>
-          <button class="pill" data-pay="paypal">PayPal<\/button>
-        <\/div>
-      <\/div>
-      <div class="row" style="border-top:1px solid #ffffff1a;padding-top:10px"><strong>Totalt<\/strong><strong id="total">0 kr<\/strong><\/div>
-      <button id="checkoutBtn" class="btn btn-primary" style="width:100%;margin-top:10px">Gå till kassan</button>
-      <p class="muted" style="margin:8px 0 0;font-size:13px">Kassan låter dig välja Swish\/Revolut\/PayPal. (Demo – koppla riktiga tjänster innan lansering.)<\/p>
-    </footer>
-  <\/aside>
-
-  <!-- Checkout dialog -->
-  <div id="checkoutSheet" class="sheet" aria-hidden="true">
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong>Slutför köp<\/strong>
-        <button class="btn" onclick="toggleCheckout(false)">Stäng<\/button>
-      <\/div>
-      <p class="muted" style="margin:6px 0 14px">Fyll i dina uppgifter. Frakt sker med PostNord och fraktavgiften betalas direkt till PostNord.<\/p>
-      <div class="form-grid">
-        <div><label>Förnamn<input id="fName" required><\/label><\/div>
-        <div><label>Efternamn<input id="lName" required><\/label><\/div>
-        <div class="full"><label>E‑post<input id="email" type="email" required><\/label><\/div>
-        <div><label>Telefon<input id="phone" type="tel" required><\/label><\/div>
-        <div><label>Postnummer<input id="zip" required><\/label><\/div>
-        <div><label>Ort<input id="city" required><\/label><\/div>
-        <div class="full"><label>Adress<input id="address" required><\/label><\/div>
-        <div class="full"><label>Personnummer (valfritt)<input id="pnr" placeholder="ååååmmdd‑xxxx"><\/label>
-          <small class="muted">Vi sparar aldrig personnummer i webbläsaren. Lämna endast om du godkänner vår integritetspolicy.<\/small>
-        <\/div>
-        <div class="full"><label>Meddelande (valfritt)<textarea id="note" rows="3"><\/textarea><\/label><\/div>
-      <\/div>
-      <div class="row" style="margin-top:12px"><span>Betalningsmetod<\/span><strong id="chosenPay">–<\/strong><\/div>
-      <button id="placeOrderBtn" class="btn btn-primary" style="width:100%;margin-top:10px">Slutför beställning<\/button>
-      <p class="muted" style="font-size:12px;margin-top:8px">Observera: demo. Koppla Swish Handel, Revolut Business eller PayPal Checkout för riktiga betalningar.<\/p>
-    <\/div>
-  <\/div>
-
-  <!-- Reviews dialog -->
-  <div id="reviewsSheet" class="sheet" aria-hidden="true">
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong id="reviewsTitle">Recensioner<\/strong>
-        <button class="btn" onclick="toggleReviews(false)">Stäng<\/button>
-      <\/div>
-      <div id="reviewsList" style="display:flex;flex-direction:column;gap:10px;max-height:40vh;overflow:auto"><\/div>
-      <hr style="border-color:#ffffff14;margin:12px 0">
-      <h4 style="margin:0 0 8px">Skriv en recension<\/h4>
-      <div class="form-grid">
-        <div class="full"><label>Namn<input id="revName"><\/label><\/div>
-        <div><label>Betyg (1‑5)<input id="revRating" type="number" min="1" max="5" value="5"><\/label><\/div>
-        <div class="full"><label>Kommentar<textarea id="revText" rows="3" placeholder="Hur upplevde du produkten?"><\/textarea><\/label><\/div>
-      <\/div>
-      <button id="saveReviewBtn" class="btn btn-primary" style="margin-top:10px">Publicera recension<\/button>
-    <\/div>
-  <\/div>
-
-  <!-- Chat widget -->
-  <div class="chat" id="chatBox" role="dialog" aria-label="Kundchatt">
-    <header>
-      <strong>Chatt med SYR Butik<\/strong>
-      <button class="btn" onclick="toggleChat(false)">Stäng<\/button>
-    <\/header>
-    <div class="messages" id="chatMessages"><\/div>
-    <footer>
-      <input id="chatInput" placeholder="Skriv ditt meddelande..." \/>
-      <button class="btn btn-primary" onclick="sendChat()">Skicka<\/button>
-    <\/footer>
-    <div style="padding:10px;border-top:1px solid #ffffff14" class="muted">Eller ring oss: <a href="tel:+46700000000">070‑000 00 00<\/a><\/div>
-  <\/div>
-  <div class="chat-fab"><button class="btn btn-primary" onclick="toggleChat()">💬 Behöver du hjälp?<\/button><\/div>
-
-  <script>
-    /* =============================
-       1) PRODUKTDATA – ÄNDRA HÄR
-       ============================= */
-    const PRODUCTS = [
-      { id:'p1', title:'Klassisk T‑shirt', price:199, category:'Kläder', img:'https://images.unsplash.com/photo-1520975922284-0215f4ac58b3?q=80&w=1200&auto=format&fit=crop' },
-      { id:'p2', title:'Cap med logo', price:149, category:'Accessoarer', img:'https://images.unsplash.com/photo-1588854337236-6889d631faa8?q=80&w=1200&auto=format&fit=crop' },
-      { id:'p3', title:'Termosmugg', price:249, category:'Hem & Inredning', img:'https://images.unsplash.com/photo-1509460913899-35fd21d36f14?q=80&w=1200&auto=format&fit=crop' },
-      { id:'p4', title:'Hoodie Unisex', price:499, category:'Kläder', img:'https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop' },
-      { id:'p5', title:'Tygkasse', price:99, category:'Accessoarer', img:'https://images.unsplash.com/photo-1564463833646-6e3c2a0c0bf0?q=80&w=1200&auto=format&fit=crop' },
-      { id:'p6', title:'Doftljus', price:179, category:'Hem & Inredning', img:'https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1200&auto=format&fit=crop' }
-    ];
-
-    /* =============================
-       2) HJÄLPFUNKTIONER
-       ============================= */
-    const fmt = new Intl.NumberFormat('sv-SE',{ style:'currency', currency:'SEK' });
-    const $ = (sel,root=document)=>root.querySelector(sel);
-    const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
-
-    function loadCart(){
-      try{ return JSON.parse(localStorage.getItem('cart')||'{}'); }catch{ return {}; }
-    }
-    function saveCart(cart){ localStorage.setItem('cart', JSON.stringify(cart)); }
-
-    /* =============================
-       3) RENDRING AV PRODUKTER
-       ============================= */
-    const gridEl = document.getElementById('grid');
-    const catSelect = document.getElementById('category');
-    const searchInput = document.getElementById('search');
-
-    function uniqueCategories(list){
-      return Array.from(new Set(list.map(p=>p.category))).sort();
-    }
-
-    function renderCategoryOptions(){
-      uniqueCategories(PRODUCTS).forEach(c=>{
-        const o = document.createElement('option');
-        o.value = c; o.textContent = c; catSelect.appendChild(o);
-      });
-    }
-
-    function filterProducts(){
-      const q = searchInput.value.trim().toLowerCase();
-      const c = catSelect.value;
-      return PRODUCTS.filter(p => {
-        const matchText = p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        const matchCat = !c || p.category === c;
-        return matchText && matchCat;
-      });
-    }
-
-    function productCard(p){
-      const card = document.createElement('article');
-      card.className = 'card';
-      card.setAttribute('role','listitem');
-      card.innerHTML = `
-        <a class="thumb" href="#" aria-label="Visa ${p.title}">
-          <img src="${p.img}" alt="${p.title}" loading="lazy" />
-        </a>
-        <div class="meta">
-          <h3 class="title">${p.title}</h3>
-          <div class="muted">${p.category}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-            <span class="price">${fmt.format(p.price)}</span>
-          </div>
-        </div>
-        <div class="actions">
-          <button class="btn btn-ghost" aria-label="Mer info om ${p.title}" onclick="alert('Lägg in mer produktinfo eller öppna en produktsida.')">Recensioner</button>
-          <button class="btn btn-primary" onclick="addToCart('${p.id}')">Lägg i kundvagn</button>
-        </div>`;
-      return card;
-    }
-
-    function renderProducts(){
-      gridEl.innerHTML = '';
-      const list = filterProducts();
-      if(!list.length){
-        const empty = document.createElement('div');
-        empty.className = 'hero-card';
-        empty.innerHTML = '<p>Inga produkter matchar din sökning.</p>';
-        gridEl.appendChild(empty); return;
-      }
-      list.forEach(p => gridEl.appendChild(productCard(p)));
-    }
-
-    /* =============================
-       4) KUNDVAGN
-       ============================= */
-    let CART = loadCart(); // { productId: qty }
-
-    const overlay = document.getElementById('overlay');
-    const cartPanel = document.getElementById('cartPanel');
-    const cartItems = document.getElementById('cartItems');
-    const subtotalEl = document.getElementById('subtotal');
-    const totalEl = document.getElementById('total');
-    const cartCountEl = document.getElementById('cartCount');
-
-    function toggleCart(show){
-      if(show){
-        overlay.classList.add('show');
-        cartPanel.classList.add('show');
-        overlay.setAttribute('aria-hidden','false');
-      }else{
-        overlay.classList.remove('show');
-        cartPanel.classList.remove('show');
-        overlay.setAttribute('aria-hidden','true');
-      }
-    }
-    document.getElementById('openCart').addEventListener('click',()=>toggleCart(true));
-    overlay.addEventListener('click',()=>toggleCart(false));
-
-    function addToCart(id){
-      CART[id] = (CART[id]||0) + 1;
-      saveCart(CART);
-      renderCart();
-      toggleCart(true);
-    }
-
-    function changeQty(id, delta){
-      if(!CART[id]) return;
-      CART[id] += delta;
-      if(CART[id] <= 0) delete CART[id];
-      saveCart(CART);
-      renderCart();
-    }
-
-    function removeItem(id){ delete CART[id]; saveCart(CART); renderCart(); }
-
-    function cartEntries(){
-      return Object.entries(CART).map(([id,qty])=>({
-        qty,
-        product: PRODUCTS.find(p=>p.id===id)
-      })).filter(e=>e.product);
-    }
-
-    function renderCart(){
-      const entries = cartEntries();
-      cartItems.innerHTML = '';
-      let sum = 0; let count = 0;
-      if(!entries.length){
-        cartItems.innerHTML = '<p class="muted" style="text-align:center;margin-top:20px">Kundvagnen är tom.</p>';
-      }else{
-        entries.forEach(({product,qty})=>{
-          const row = document.createElement('div');
-          row.className = 'item';
-          sum += product.price*qty; count += qty;
-          row.innerHTML = `
-            <img src="${product.img}" alt="${product.title}">
-            <div>
-              <div style="font-weight:700">${product.title}</div>
-              <div class="muted">${fmt.format(product.price)} · ${product.category}</div>
-            </div>
-            <div class="qty">
-              <button aria-label="Minska antal" onclick="changeQty('${product.id}',-1)">−</button>
-              <div aria-live="polite">${qty}</div>
-              <button aria-label="Öka antal" onclick="changeQty('${product.id}',1)">+</button>
-              <button class="btn btn-danger" style="margin-left:8px" aria-label="Ta bort" onclick="removeItem('${product.id}')">Ta bort</button>
-            </div>`;
-          cartItems.appendChild(row);
-        });
-      }
-      subtotalEl.textContent = fmt.format(sum);
-      totalEl.textContent = fmt.format(sum);
-      cartCountEl.textContent = count;
-    }
-
-    // Kassaknapp – byt till din betalningstjänst
-    document.getElementById('checkoutBtn').addEventListener('click',()=>{
-      /*
-        Byt ut detta mot din riktiga kassa:
-        - Stripe Checkout: skicka kundvagnen till din server, skapa Checkout Session och location.href = session.url
-        - PayPal: rendera PayPal-knappar här
-        - Klarna/Swish: följ respektive guide och skapa en betalningslänk
-      */
-      const items = cartEntries().map(e=>({id:e.product.id, title:e.product.title, qty:e.qty, price:e.product.price}));
-      const order = { items, currency:'SEK', total: items.reduce((s,i)=>s+i.price*i.qty,0) };
-      alert('Detta är en demo. Koppla din betalningstjänst.\n\nOrder (exempel):\n'+JSON.stringify(order,null,2));
-    });
-
-    /* =============================
-       5) INIT
-       ============================= */
-    renderCategoryOptions();
-    renderProducts();
-    renderCart();
-
-    searchInput.addEventListener('input', renderProducts);
-    catSelect.addEventListener('change', renderProducts);
-  <\/script>
-  <script>
-  (function(){
-    // --- Payment selector ---
-    var payBox = document.getElementById('payMethods');
-    var selectedPayment = null;
-    if(payBox){
-      payBox.addEventListener('click', function(e){
-        var btn = e.target.closest('.pill'); if(!btn) return;
-        selectedPayment = btn.getAttribute('data-pay');
-        Array.prototype.forEach.call(payBox.querySelectorAll('.pill'), function(b){ b.classList.toggle('active', b===btn); });
-      });
-    }
-
-    // --- Overlay closes sheets too ---
-    var overlay = document.getElementById('overlay');
-    function toggleCart(show){ /* no-op: handled in original */ }
-    window.toggleCheckout = function(show){
-      var s = document.getElementById('checkoutSheet'); if(!s) return;
-      s.classList.toggle('show', !!show);
-      overlay.classList.toggle('show', !!show);
-      s.setAttribute('aria-hidden', show? 'false':'true');
-      var chosen = document.getElementById('chosenPay'); if(chosen) chosen.textContent = selectedPayment ? selectedPayment.toUpperCase() : '–';
-    };
-    window.toggleReviews = function(show){
-      var s = document.getElementById('reviewsSheet'); if(!s) return;
-      s.classList.toggle('show', !!show);
-      overlay.classList.toggle('show', !!show);
-      s.setAttribute('aria-hidden', show? 'false':'true');
-    };
-
-    if(overlay){ overlay.addEventListener('click', function(){ window.toggleCheckout(false); window.toggleReviews(false); }); }
-
-    // --- Replace checkout button listener (remove old by cloning) ---
-    var oldBtn = document.getElementById('checkoutBtn');
-    if(oldBtn){
-      var newBtn = oldBtn.cloneNode(true);
-      oldBtn.parentNode.replaceChild(newBtn, oldBtn);
-      newBtn.addEventListener('click', function(){
-        if(!selectedPayment){ alert('Välj betalningsmetod: Swish, Revolut eller PayPal.'); return; }
-        window.toggleCheckout(true);
-      });
-    }
-
-    // --- Reviews storage ---
-    function load(key, fallback){ try{ return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback)); }catch(e){ return fallback; }}
-    function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
-    var REVIEWS = load('reviews', {});
-    var currentPid = null;
-    window.openReviews = function(pid, title){
-      currentPid = pid;
-      var t = document.getElementById('reviewsTitle'); if(t){ t.textContent = 'Recensioner – ' + title; }
-      renderReviews(); window.toggleReviews(true);
-    };
-    function renderReviews(){
-      var list = REVIEWS[currentPid]||[];
-      var box = document.getElementById('reviewsList'); if(!box) return; box.innerHTML = '';
-      if(!list.length){ box.innerHTML = '<p class="muted">Inga recensioner ännu – var först!<\/p>'; return; }
-      for(var i=list.length-1;i>=0;i--){ var r=list[i]; var el=document.createElement('div'); var stars=''; for(var s=1;s<=5;s++){ stars += (s<=Number(r.rating||0)) ? '★' : '☆'; } el.className='msg'; el.innerHTML='<div style="font-weight:700">'+(r.name||'Anonym')+' · <span class="muted">'+stars+'<\/span><\/div><div>'+(r.text||'')+'<\/div>'; box.appendChild(el);}
-    }
-    var saveBtn = document.getElementById('saveReviewBtn'); if(saveBtn){ saveBtn.addEventListener('click', function(){ var name=document.getElementById('revName').value.trim(); var rating=Number(document.getElementById('revRating').value||5); var text=document.getElementById('revText').value.trim(); if(!currentPid) return; REVIEWS[currentPid]=REVIEWS[currentPid]||[]; REVIEWS[currentPid].push({name:name, rating:Math.max(1,Math.min(5,rating)), text:text, ts:Date.now()}); save('reviews', REVIEWS); renderReviews(); document.getElementById('revText').value=''; }); }
-
-    // --- Enhance product cards: turn "Info" button into Recensioner ---
-    function enhanceCards(){
-      var cards = document.querySelectorAll('.card');
-      Array.prototype.forEach.call(cards, function(card){
-        var btn = card.querySelector('.btn-ghost');
-        var titleEl = card.querySelector('.title');
-        if(btn && titleEl){
-          btn.textContent = 'Recensioner';
-          btn.onclick = function(ev){ ev.preventDefault(); var title = titleEl.textContent; var pid = null; for(var i=0;i<PRODUCTS.length;i++){ if(PRODUCTS[i].title===title){ pid = PRODUCTS[i].id; break; } } if(pid){ window.openReviews(pid, title); } };
-        }
-      });
-    }
-    if(typeof renderProducts==='function'){ var _rp = renderProducts; renderProducts = function(){ _rp(); enhanceCards(); }; }
-    enhanceCards();
-
-    // --- Simple chat ---
-    var chatBox = document.getElementById('chatBox'); var chatMessages = document.getElementById('chatMessages'); var chatInput = document.getElementById('chatInput');
-    function loadC(){ try{ return JSON.parse(localStorage.getItem('chat')||'[]'); }catch(e){ return []; } }
-    function saveC(data){ localStorage.setItem('chat', JSON.stringify(data)); }
-    var CHAT = loadC();
-    window.toggleChat = function(show){ if(typeof show==='undefined') show = chatBox && chatBox.style.display!=='flex'; if(!chatBox) return; chatBox.classList.toggle('show', !!show); if(show) renderChat(); };
-    function renderChat(){ if(!chatMessages) return; chatMessages.innerHTML=''; CHAT.forEach(function(m){ var el=document.createElement('div'); el.className='msg '+(m.me?'me':''); el.textContent=m.text; chatMessages.appendChild(el); }); chatMessages.scrollTop = chatMessages.scrollHeight; }
-    window.sendChat = function(){ if(!chatInput) return; var t = chatInput.value.trim(); if(!t) return; CHAT.push({me:true, text:t, ts:Date.now()}); saveC(CHAT); chatInput.value=''; renderChat(); setTimeout(function(){ CHAT.push({me:false, text:'Tack! Vi återkommer så snart vi kan. Du kan även ringa 070‑000 00 00.', ts:Date.now()}); saveC(CHAT); renderChat(); }, 600); };
-  })();
-  <\/script>
-<\/body>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
 </html>
