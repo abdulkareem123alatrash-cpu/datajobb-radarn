@@ -36,19 +36,40 @@ def query(conn, sql: str, params=()) -> list[dict]:
     return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
 
+def skill_counts(conn, snapshot: str, total: int, junior_only: bool) -> list[dict]:
+    """Count how many open ads mention each skill (all ads, or junior ads only)."""
+    return query(conn, f"""
+        SELECT sm.skill, sm.category, COUNT(*) AS ads,
+               ROUND(100.0 * COUNT(*) / MAX(?, 1), 1) AS share_pct
+        FROM skill_mentions sm JOIN ads a ON a.ad_id = sm.ad_id
+        WHERE a.last_seen = ? {"AND a.is_junior = 1" if junior_only else ""}
+        GROUP BY sm.skill, sm.category
+        ORDER BY ads DESC, sm.skill
+    """, (total, snapshot))
+
+
 def build_summary(conn, snapshot: str) -> dict:
     total = conn.execute(
         "SELECT COUNT(*) FROM ads WHERE last_seen = ?", (snapshot,)
     ).fetchone()[0]
 
-    skills = query(conn, """
-        SELECT sm.skill, sm.category, COUNT(*) AS ads,
-               ROUND(100.0 * COUNT(*) / ?, 1) AS share_pct
-        FROM skill_mentions sm JOIN ads a ON a.ad_id = sm.ad_id
-        WHERE a.last_seen = ?
-        GROUP BY sm.skill, sm.category
-        ORDER BY ads DESC, sm.skill
-    """, (total, snapshot))
+    skills = skill_counts(conn, snapshot, total, junior_only=False)
+
+    junior_total = conn.execute(
+        "SELECT COUNT(*) FROM ads WHERE last_seen = ? AND is_junior = 1", (snapshot,)
+    ).fetchone()[0]
+    junior_skills = skill_counts(conn, snapshot, junior_total, junior_only=True)
+
+    junior_ads = query(conn, """
+        SELECT headline, employer, municipality, region,
+               SUBSTR(published_at, 1, 10) AS published,
+               SUBSTR(deadline, 1, 10)     AS deadline,
+               url
+        FROM ads
+        WHERE last_seen = ? AND is_junior = 1
+        ORDER BY published_at DESC
+        LIMIT 50
+    """, (snapshot,))
 
     pairs = query(conn, """
         SELECT s1.skill AS skill_a, s2.skill AS skill_b, COUNT(*) AS ads
@@ -83,6 +104,9 @@ def build_summary(conn, snapshot: str) -> dict:
         "updated": snapshot,
         "total_ads": total,
         "skills": skills,
+        "junior_total": junior_total,
+        "junior_skills": junior_skills,
+        "junior_ads": junior_ads,
         "pairs": pairs,
         "regions": regions,
         "employers": employers,
@@ -94,8 +118,17 @@ def update_history(summary: dict) -> None:
     If the pipeline runs twice on the same day, today's rows are replaced."""
     rows = []
     if HISTORY_FILE.exists():
-        with open(HISTORY_FILE, newline="", encoding="utf-8") as f:
-            rows = [r for r in csv.DictReader(f) if r["date"] != summary["updated"]]
+        # utf-8-sig also accepts the invisible "BOM" character Excel adds when saving
+        with open(HISTORY_FILE, newline="", encoding="utf-8-sig") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames != HISTORY_COLUMNS:
+                raise ValueError(
+                    f"{HISTORY_FILE.name} has an unexpected header: {reader.fieldnames}. "
+                    "Expected: " + ",".join(HISTORY_COLUMNS) + ". "
+                    "The file may contain a git merge conflict or have been saved by Excel. "
+                    "Restore it with: git checkout origin/main -- docs/data"
+                )
+            rows = [r for r in reader if r["date"] != summary["updated"]]
 
     for s in summary["skills"]:
         rows.append({
@@ -129,8 +162,9 @@ def main() -> None:
     )
     update_history(summary)
 
-    print(f"Exported snapshot {snapshot}: {summary['total_ads']} open ads, "
-          f"{len(summary['skills'])} skills -> {OUT_DIR.relative_to(ROOT)}")
+    print(f"Exported snapshot {snapshot}: {summary['total_ads']} open ads "
+          f"({summary['junior_total']} junior), {len(summary['skills'])} skills "
+          f"-> {OUT_DIR.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

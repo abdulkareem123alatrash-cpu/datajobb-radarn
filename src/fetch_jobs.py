@@ -24,6 +24,8 @@ SEARCH_TERMS = [
     "data analyst",
     "dataanalytiker",
     "BI-utvecklare",
+    "junior data",
+    "trainee data",
 ]
 
 PAGE_SIZE = 100   # The API returns at most 100 ads per request
