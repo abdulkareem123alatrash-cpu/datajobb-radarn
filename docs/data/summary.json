@@ -1,240 +1,240 @@
 {
-  "updated": "2026-12-22",
-  "total_ads": 232,
+  "updated": "2026-12-23",
+  "total_ads": 246,
   "skills": [
     {
       "skill": "Python",
       "category": "Language",
-      "ads": 125,
-      "share_pct": 53.9
+      "ads": 132,
+      "share_pct": 53.7
     },
     {
       "skill": "SQL",
       "category": "Language",
-      "ads": 115,
-      "share_pct": 49.6
+      "ads": 121,
+      "share_pct": 49.2
     },
     {
       "skill": "AI",
       "category": "Concept",
-      "ads": 107,
-      "share_pct": 46.1
+      "ads": 116,
+      "share_pct": 47.2
     },
     {
       "skill": "CI/CD",
       "category": "DevOps",
-      "ads": 67,
-      "share_pct": 28.9
+      "ads": 73,
+      "share_pct": 29.7
     },
     {
       "skill": "Data modelling",
       "category": "Concept",
-      "ads": 67,
-      "share_pct": 28.9
+      "ads": 73,
+      "share_pct": 29.7
     },
     {
       "skill": "Azure",
       "category": "Cloud",
-      "ads": 64,
-      "share_pct": 27.6
-    },
-    {
-      "skill": "Git",
-      "category": "DevOps",
-      "ads": 53,
-      "share_pct": 22.8
+      "ads": 69,
+      "share_pct": 28.0
     },
     {
       "skill": "Power BI",
       "category": "BI",
-      "ads": 51,
-      "share_pct": 22.0
+      "ads": 56,
+      "share_pct": 22.8
     },
     {
-      "skill": "Machine learning",
-      "category": "Concept",
-      "ads": 42,
-      "share_pct": 18.1
+      "skill": "Git",
+      "category": "DevOps",
+      "ads": 55,
+      "share_pct": 22.4
     },
     {
       "skill": "Databricks",
       "category": "Data platform",
-      "ads": 41,
-      "share_pct": 17.7
+      "ads": 48,
+      "share_pct": 19.5
+    },
+    {
+      "skill": "Machine learning",
+      "category": "Concept",
+      "ads": 45,
+      "share_pct": 18.3
     },
     {
       "skill": "Spark",
       "category": "Data platform",
-      "ads": 40,
-      "share_pct": 17.2
-    },
-    {
-      "skill": "ETL/ELT",
-      "category": "Concept",
-      "ads": 39,
-      "share_pct": 16.8
+      "ads": 45,
+      "share_pct": 18.3
     },
     {
       "skill": "GCP",
       "category": "Cloud",
-      "ads": 39,
-      "share_pct": 16.8
+      "ads": 42,
+      "share_pct": 17.1
+    },
+    {
+      "skill": "ETL/ELT",
+      "category": "Concept",
+      "ads": 41,
+      "share_pct": 16.7
     },
     {
       "skill": "AWS",
       "category": "Cloud",
-      "ads": 35,
-      "share_pct": 15.1
+      "ads": 39,
+      "share_pct": 15.9
     },
     {
       "skill": "Microsoft Fabric",
       "category": "Data platform",
-      "ads": 32,
+      "ads": 34,
       "share_pct": 13.8
     },
     {
       "skill": "dbt",
       "category": "Data platform",
-      "ads": 32,
+      "ads": 34,
       "share_pct": 13.8
     },
     {
       "skill": "Kubernetes",
       "category": "DevOps",
-      "ads": 31,
-      "share_pct": 13.4
+      "ads": 32,
+      "share_pct": 13.0
     },
     {
       "skill": "Terraform",
       "category": "DevOps",
+      "ads": 27,
+      "share_pct": 11.0
+    },
+    {
+      "skill": "Snowflake",
+      "category": "Data platform",
       "ads": 24,
-      "share_pct": 10.3
+      "share_pct": 9.8
     },
     {
       "skill": "Docker",
       "category": "DevOps",
       "ads": 23,
-      "share_pct": 9.9
+      "share_pct": 9.3
     },
     {
-      "skill": "Snowflake",
+      "skill": "Kafka",
       "category": "Data platform",
       "ads": 22,
-      "share_pct": 9.5
+      "share_pct": 8.9
     },
     {
       "skill": "Airflow",
       "category": "Data platform",
       "ads": 17,
-      "share_pct": 7.3
-    },
-    {
-      "skill": "Kafka",
-      "category": "Data platform",
-      "ads": 17,
-      "share_pct": 7.3
-    },
-    {
-      "skill": "SQL Server",
-      "category": "Database",
-      "ads": 17,
-      "share_pct": 7.3
+      "share_pct": 6.9
     },
     {
       "skill": "Excel",
       "category": "BI",
-      "ads": 15,
+      "ads": 17,
+      "share_pct": 6.9
+    },
+    {
+      "skill": "Azure Data Factory",
+      "category": "Data platform",
+      "ads": 16,
+      "share_pct": 6.5
+    },
+    {
+      "skill": "SQL Server",
+      "category": "Database",
+      "ads": 16,
       "share_pct": 6.5
     },
     {
       "skill": "Java",
       "category": "Language",
       "ads": 15,
-      "share_pct": 6.5
-    },
-    {
-      "skill": "Azure Data Factory",
-      "category": "Data platform",
-      "ads": 14,
-      "share_pct": 6.0
+      "share_pct": 6.1
     },
     {
       "skill": "JavaScript",
       "category": "Language",
       "ads": 13,
-      "share_pct": 5.6
-    },
-    {
-      "skill": "Qlik",
-      "category": "BI",
-      "ads": 12,
-      "share_pct": 5.2
+      "share_pct": 5.3
     },
     {
       "skill": "Synapse",
       "category": "Data platform",
       "ads": 12,
-      "share_pct": 5.2
+      "share_pct": 4.9
     },
     {
-      "skill": "C#",
-      "category": "Language",
+      "skill": "Qlik",
+      "category": "BI",
       "ads": 11,
-      "share_pct": 4.7
+      "share_pct": 4.5
     },
     {
       "skill": "Scala",
       "category": "Language",
       "ads": 11,
-      "share_pct": 4.7
+      "share_pct": 4.5
+    },
+    {
+      "skill": "C#",
+      "category": "Language",
+      "ads": 10,
+      "share_pct": 4.1
     },
     {
       "skill": "C++",
       "category": "Language",
       "ads": 9,
-      "share_pct": 3.9
+      "share_pct": 3.7
+    },
+    {
+      "skill": "Linux",
+      "category": "DevOps",
+      "ads": 9,
+      "share_pct": 3.7
+    },
+    {
+      "skill": "PostgreSQL",
+      "category": "Database",
+      "ads": 9,
+      "share_pct": 3.7
     },
     {
       "skill": "Tableau",
       "category": "BI",
       "ads": 9,
-      "share_pct": 3.9
-    },
-    {
-      "skill": "Linux",
-      "category": "DevOps",
-      "ads": 8,
-      "share_pct": 3.4
-    },
-    {
-      "skill": "PostgreSQL",
-      "category": "Database",
-      "ads": 8,
-      "share_pct": 3.4
+      "share_pct": 3.7
     },
     {
       "skill": "Oracle",
       "category": "Database",
       "ads": 3,
-      "share_pct": 1.3
+      "share_pct": 1.2
     },
     {
       "skill": "SAS",
       "category": "Language",
       "ads": 3,
-      "share_pct": 1.3
-    },
-    {
-      "skill": "SSIS",
-      "category": "Data platform",
-      "ads": 3,
-      "share_pct": 1.3
+      "share_pct": 1.2
     },
     {
       "skill": "MongoDB",
       "category": "Database",
       "ads": 2,
-      "share_pct": 0.9
+      "share_pct": 0.8
+    },
+    {
+      "skill": "SSIS",
+      "category": "Data platform",
+      "ads": 2,
+      "share_pct": 0.8
     }
   ],
   "junior_total": 19,
@@ -248,14 +248,14 @@
     {
       "skill": "Python",
       "category": "Language",
-      "ads": 9,
-      "share_pct": 47.4
+      "ads": 8,
+      "share_pct": 42.1
     },
     {
       "skill": "Excel",
       "category": "BI",
-      "ads": 5,
-      "share_pct": 26.3
+      "ads": 6,
+      "share_pct": 31.6
     },
     {
       "skill": "Git",
@@ -272,12 +272,6 @@
     {
       "skill": "Machine learning",
       "category": "Concept",
-      "ads": 3,
-      "share_pct": 15.8
-    },
-    {
-      "skill": "SQL",
-      "category": "Language",
       "ads": 3,
       "share_pct": 15.8
     },
@@ -300,12 +294,6 @@
       "share_pct": 10.5
     },
     {
-      "skill": "Data modelling",
-      "category": "Concept",
-      "ads": 2,
-      "share_pct": 10.5
-    },
-    {
       "skill": "Docker",
       "category": "DevOps",
       "ads": 2,
@@ -318,8 +306,20 @@
       "share_pct": 10.5
     },
     {
+      "skill": "SQL",
+      "category": "Language",
+      "ads": 2,
+      "share_pct": 10.5
+    },
+    {
       "skill": "Azure Data Factory",
       "category": "Data platform",
+      "ads": 1,
+      "share_pct": 5.3
+    },
+    {
+      "skill": "Data modelling",
+      "category": "Concept",
       "ads": 1,
       "share_pct": 5.3
     },
@@ -386,6 +386,15 @@
   ],
   "junior_ads": [
     {
+      "headline": "Junior redovisningsekonom",
+      "employer": "Randstad AB",
+      "municipality": "Göteborg",
+      "region": "Västra Götalands län",
+      "published": "2026-12-23",
+      "deadline": "2027-01-22",
+      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31896577"
+    },
+    {
       "headline": "Junior fullstackutvecklare med .NET-fokus – konsult (fordonsbranschen)",
       "employer": "Logikfabriken AB",
       "municipality": "Göteborg",
@@ -447,15 +456,6 @@
       "published": "2026-12-16",
       "deadline": "2027-06-14",
       "url": "https://arbetsformedlingen.se/platsbanken/annonser/31857456"
-    },
-    {
-      "headline": "Junior Product Data Analyst/Engineer",
-      "employer": "Friday Väst AB",
-      "municipality": "Malmö",
-      "region": "Skåne län",
-      "published": "2026-12-15",
-      "deadline": "2027-01-31",
-      "url": "https://arbetsformedlingen.se/platsbanken/annonser/31852851"
     },
     {
       "headline": "Junior Product Master Data Administrator",
@@ -561,91 +561,91 @@
     {
       "skill_a": "Python",
       "skill_b": "SQL",
-      "ads": 83
-    },
-    {
-      "skill_a": "AI",
-      "skill_b": "SQL",
-      "ads": 64
+      "ads": 87
     },
     {
       "skill_a": "AI",
       "skill_b": "Python",
-      "ads": 63
+      "ads": 69
+    },
+    {
+      "skill_a": "AI",
+      "skill_b": "SQL",
+      "ads": 68
     },
     {
       "skill_a": "CI/CD",
+      "skill_b": "SQL",
+      "ads": 57
+    },
+    {
+      "skill_a": "Data modelling",
+      "skill_b": "SQL",
+      "ads": 56
+    },
+    {
+      "skill_a": "CI/CD",
+      "skill_b": "Python",
+      "ads": 54
+    },
+    {
+      "skill_a": "AI",
+      "skill_b": "CI/CD",
+      "ads": 53
+    },
+    {
+      "skill_a": "Azure",
       "skill_b": "SQL",
       "ads": 53
     },
     {
       "skill_a": "Data modelling",
-      "skill_b": "SQL",
-      "ads": 52
-    },
-    {
-      "skill_a": "Azure",
-      "skill_b": "SQL",
-      "ads": 51
-    },
-    {
-      "skill_a": "CI/CD",
       "skill_b": "Python",
-      "ads": 49
-    },
-    {
-      "skill_a": "Data modelling",
-      "skill_b": "Python",
-      "ads": 49
-    },
-    {
-      "skill_a": "AI",
-      "skill_b": "CI/CD",
-      "ads": 48
+      "ads": 53
     },
     {
       "skill_a": "Power BI",
       "skill_b": "SQL",
-      "ads": 46
+      "ads": 50
     },
     {
       "skill_a": "Azure",
       "skill_b": "Python",
-      "ads": 41
+      "ads": 45
     },
     {
-      "skill_a": "Git",
-      "skill_b": "SQL",
-      "ads": 41
+      "skill_a": "Python",
+      "skill_b": "Spark",
+      "ads": 44
     },
     {
       "skill_a": "AI",
       "skill_b": "Azure",
-      "ads": 40
+      "ads": 43
     },
     {
       "skill_a": "Azure",
       "skill_b": "CI/CD",
-      "ads": 39
+      "ads": 42
     },
     {
-      "skill_a": "CI/CD",
-      "skill_b": "Git",
-      "ads": 39
+      "skill_a": "Databricks",
+      "skill_b": "Python",
+      "ads": 42
     }
   ],
   "regions": [
     {
       "region": "Stockholms län",
-      "ads": 110
+      "ads": 117
     },
     {
       "region": "Västra Götalands län",
-      "ads": 36
+      "ads": 42
     },
     {
       "region": "Skåne län",
-      "ads": 19
+      "ads": 18
     },
     {
       "region": "Uppsala län",
@@ -661,18 +661,18 @@
     },
     {
       "region": "Västmanlands län",
-      "ads": 6
+      "ads": 7
     },
     {
       "region": "Södermanlands län",
       "ads": 5
     },
     {
-      "region": "Unknown",
+      "region": "Örebro län",
       "ads": 4
     },
     {
-      "region": "Jönköpings län",
+      "region": "Unknown",
       "ads": 4
     }
   ],
@@ -686,12 +686,12 @@
       "ads": 10
     },
     {
-      "employer": "Academic Work Sweden AB",
+      "employer": "Agile Resources AB",
       "ads": 10
     },
     {
-      "employer": "Agile Resources AB",
-      "ads": 8
+      "employer": "Academic Work Sweden AB",
+      "ads": 10
     },
     {
       "employer": "Sveriges Lantbruksuniversitet",
@@ -706,11 +706,11 @@
       "ads": 6
     },
     {
-      "employer": "Lovable Labs Sweden AB",
-      "ads": 5
+      "employer": "H & M Hennes & Mauritz GBC AB",
+      "ads": 6
     },
     {
-      "employer": "H & M Hennes & Mauritz GBC AB",
+      "employer": "Lovable Labs Sweden AB",
       "ads": 5
     },
     {
