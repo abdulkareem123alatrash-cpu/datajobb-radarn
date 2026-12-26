@@ -1,138 +1,138 @@
 {
-  "updated": "2026-12-25",
-  "total_ads": 248,
+  "updated": "2026-12-26",
+  "total_ads": 245,
   "skills": [
     {
       "skill": "Python",
       "category": "Language",
-      "ads": 130,
-      "share_pct": 52.4
+      "ads": 128,
+      "share_pct": 52.2
     },
     {
       "skill": "SQL",
       "category": "Language",
-      "ads": 123,
-      "share_pct": 49.6
+      "ads": 122,
+      "share_pct": 49.8
     },
     {
       "skill": "AI",
       "category": "Concept",
       "ads": 116,
-      "share_pct": 46.8
+      "share_pct": 47.3
     },
     {
       "skill": "CI/CD",
       "category": "DevOps",
       "ads": 74,
-      "share_pct": 29.8
+      "share_pct": 30.2
     },
     {
       "skill": "Data modelling",
       "category": "Concept",
-      "ads": 74,
+      "ads": 73,
       "share_pct": 29.8
     },
     {
       "skill": "Azure",
       "category": "Cloud",
-      "ads": 70,
+      "ads": 69,
       "share_pct": 28.2
-    },
-    {
-      "skill": "Power BI",
-      "category": "BI",
-      "ads": 57,
-      "share_pct": 23.0
     },
     {
       "skill": "Git",
       "category": "DevOps",
       "ads": 56,
-      "share_pct": 22.6
+      "share_pct": 22.9
+    },
+    {
+      "skill": "Power BI",
+      "category": "BI",
+      "ads": 56,
+      "share_pct": 22.9
     },
     {
       "skill": "Databricks",
       "category": "Data platform",
-      "ads": 48,
-      "share_pct": 19.4
+      "ads": 47,
+      "share_pct": 19.2
     },
     {
       "skill": "Spark",
       "category": "Data platform",
       "ads": 45,
-      "share_pct": 18.1
+      "share_pct": 18.4
     },
     {
       "skill": "Machine learning",
       "category": "Concept",
       "ads": 44,
-      "share_pct": 17.7
+      "share_pct": 18.0
     },
     {
       "skill": "ETL/ELT",
       "category": "Concept",
       "ads": 42,
-      "share_pct": 16.9
+      "share_pct": 17.1
     },
     {
       "skill": "GCP",
       "category": "Cloud",
       "ads": 42,
-      "share_pct": 16.9
+      "share_pct": 17.1
     },
     {
       "skill": "AWS",
       "category": "Cloud",
       "ads": 39,
-      "share_pct": 15.7
+      "share_pct": 15.9
     },
     {
       "skill": "Microsoft Fabric",
       "category": "Data platform",
-      "ads": 34,
-      "share_pct": 13.7
+      "ads": 33,
+      "share_pct": 13.5
     },
     {
       "skill": "dbt",
       "category": "Data platform",
       "ads": 33,
-      "share_pct": 13.3
+      "share_pct": 13.5
     },
     {
       "skill": "Kubernetes",
       "category": "DevOps",
       "ads": 32,
-      "share_pct": 12.9
+      "share_pct": 13.1
     },
     {
       "skill": "Terraform",
       "category": "DevOps",
       "ads": 27,
-      "share_pct": 10.9
+      "share_pct": 11.0
     },
     {
       "skill": "Kafka",
       "category": "Data platform",
       "ads": 25,
-      "share_pct": 10.1
+      "share_pct": 10.2
     },
     {
       "skill": "Snowflake",
       "category": "Data platform",
       "ads": 24,
-      "share_pct": 9.7
+      "share_pct": 9.8
     },
     {
       "skill": "Docker",
       "category": "DevOps",
       "ads": 23,
-      "share_pct": 9.3
+      "share_pct": 9.4
     },
     {
       "skill": "SQL Server",
       "category": "Database",
       "ads": 19,
-      "share_pct": 7.7
+      "share_pct": 7.8
     },
     {
       "skill": "Airflow",
@@ -149,68 +149,68 @@
     {
       "skill": "Azure Data Factory",
       "category": "Data platform",
-      "ads": 16,
-      "share_pct": 6.5
+      "ads": 15,
+      "share_pct": 6.1
     },
     {
       "skill": "Java",
       "category": "Language",
       "ads": 15,
-      "share_pct": 6.0
+      "share_pct": 6.1
     },
     {
       "skill": "JavaScript",
       "category": "Language",
       "ads": 13,
-      "share_pct": 5.2
-    },
-    {
-      "skill": "Synapse",
-      "category": "Data platform",
-      "ads": 12,
-      "share_pct": 4.8
+      "share_pct": 5.3
     },
     {
       "skill": "Qlik",
       "category": "BI",
       "ads": 11,
-      "share_pct": 4.4
+      "share_pct": 4.5
     },
     {
       "skill": "Scala",
       "category": "Language",
       "ads": 11,
-      "share_pct": 4.4
+      "share_pct": 4.5
+    },
+    {
+      "skill": "Synapse",
+      "category": "Data platform",
+      "ads": 11,
+      "share_pct": 4.5
     },
     {
       "skill": "C#",
       "category": "Language",
       "ads": 10,
-      "share_pct": 4.0
+      "share_pct": 4.1
     },
     {
       "skill": "C++",
       "category": "Language",
       "ads": 9,
-      "share_pct": 3.6
-    },
-    {
-      "skill": "Linux",
-      "category": "DevOps",
-      "ads": 9,
-      "share_pct": 3.6
+      "share_pct": 3.7
     },
     {
       "skill": "PostgreSQL",
       "category": "Database",
       "ads": 9,
-      "share_pct": 3.6
+      "share_pct": 3.7
     },
     {
       "skill": "Tableau",
       "category": "BI",
       "ads": 9,
-      "share_pct": 3.6
+      "share_pct": 3.7
+    },
+    {
+      "skill": "Linux",
+      "category": "DevOps",
+      "ads": 8,
+      "share_pct": 3.3
     },
     {
       "skill": "Oracle",
@@ -570,7 +570,7 @@
     {
       "skill_a": "Python",
       "skill_b": "SQL",
-      "ads": 86
+      "ads": 85
     },
     {
       "skill_a": "AI",
@@ -590,16 +590,16 @@
     {
       "skill_a": "Data modelling",
       "skill_b": "SQL",
-      "ads": 56
-    },
-    {
-      "skill_a": "Azure",
-      "skill_b": "SQL",
-      "ads": 54
+      "ads": 55
     },
     {
       "skill_a": "AI",
       "skill_b": "CI/CD",
+      "ads": 53
+    },
+    {
+      "skill_a": "Azure",
+      "skill_b": "SQL",
       "ads": 53
     },
     {
@@ -610,21 +610,21 @@
     {
       "skill_a": "Data modelling",
       "skill_b": "Python",
-      "ads": 53
+      "ads": 52
     },
     {
       "skill_a": "Power BI",
       "skill_b": "SQL",
-      "ads": 51
-    },
-    {
-      "skill_a": "Azure",
-      "skill_b": "Python",
-      "ads": 45
+      "ads": 50
     },
     {
       "skill_a": "AI",
       "skill_b": "Azure",
+      "ads": 44
+    },
+    {
+      "skill_a": "Azure",
+      "skill_b": "Python",
       "ads": 44
     },
     {
@@ -646,7 +646,7 @@
   "regions": [
     {
       "region": "Stockholms län",
-      "ads": 118
+      "ads": 117
     },
     {
       "region": "Västra Götalands län",
@@ -666,11 +666,11 @@
     },
     {
       "region": "Västmanlands län",
-      "ads": 7
+      "ads": 6
     },
     {
       "region": "Dalarnas län",
-      "ads": 7
+      "ads": 6
     },
     {
       "region": "Södermanlands län",
@@ -715,15 +715,15 @@
       "ads": 5
     },
     {
-      "employer": "Hitachi Energy Sweden AB",
-      "ads": 5
-    },
-    {
       "employer": "Soros Consulting AB",
       "ads": 4
     },
     {
       "employer": "SAAB Aktiebolag",
+      "ads": 4
+    },
+    {
+      "employer": "Q Innovations Sweden AB",
       "ads": 4
     }
   ]
