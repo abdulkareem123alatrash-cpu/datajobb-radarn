@@ -388,3 +388,42 @@ date,skill,category,ads,total_ads
 2026-12-30,Tableau,BI,9,235
 2026-12-30,Terraform,DevOps,22,235
 2026-12-30,dbt,Data platform,31,235
+2026-12-31,AI,Concept,115,228
+2026-12-31,AWS,Cloud,34,228
+2026-12-31,Airflow,Data platform,18,228
+2026-12-31,Azure,Cloud,67,228
+2026-12-31,Azure Data Factory,Data platform,15,228
+2026-12-31,C#,Language,11,228
+2026-12-31,C++,Language,12,228
+2026-12-31,CI/CD,DevOps,70,228
+2026-12-31,Data modelling,Concept,71,228
+2026-12-31,Databricks,Data platform,38,228
+2026-12-31,Docker,DevOps,26,228
+2026-12-31,ETL/ELT,Concept,41,228
+2026-12-31,Excel,BI,16,228
+2026-12-31,GCP,Cloud,38,228
+2026-12-31,Git,DevOps,50,228
+2026-12-31,Java,Language,15,228
+2026-12-31,JavaScript,Language,14,228
+2026-12-31,Kafka,Data platform,27,228
+2026-12-31,Kubernetes,DevOps,36,228
+2026-12-31,Linux,DevOps,12,228
+2026-12-31,Machine learning,Concept,37,228
+2026-12-31,Microsoft Fabric,Data platform,29,228
+2026-12-31,MongoDB,Database,2,228
+2026-12-31,Oracle,Database,3,228
+2026-12-31,PostgreSQL,Database,10,228
+2026-12-31,Power BI,BI,51,228
+2026-12-31,Python,Language,116,228
+2026-12-31,Qlik,BI,9,228
+2026-12-31,SAS,Language,4,228
+2026-12-31,SQL,Language,105,228
+2026-12-31,SQL Server,Database,18,228
+2026-12-31,SSIS,Data platform,2,228
+2026-12-31,Scala,Language,7,228
+2026-12-31,Snowflake,Data platform,18,228
+2026-12-31,Spark,Data platform,34,228
+2026-12-31,Synapse,Data platform,9,228
+2026-12-31,Tableau,BI,9,228
+2026-12-31,Terraform,DevOps,20,228
+2026-12-31,dbt,Data platform,29,228
