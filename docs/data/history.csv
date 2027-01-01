@@ -427,3 +427,42 @@ date,skill,category,ads,total_ads
 2026-12-31,Tableau,BI,9,228
 2026-12-31,Terraform,DevOps,20,228
 2026-12-31,dbt,Data platform,29,228
+2027-01-01,AI,Concept,107,210
+2027-01-01,AWS,Cloud,32,210
+2027-01-01,Airflow,Data platform,15,210
+2027-01-01,Azure,Cloud,62,210
+2027-01-01,Azure Data Factory,Data platform,14,210
+2027-01-01,C#,Language,11,210
+2027-01-01,C++,Language,12,210
+2027-01-01,CI/CD,DevOps,66,210
+2027-01-01,Data modelling,Concept,65,210
+2027-01-01,Databricks,Data platform,36,210
+2027-01-01,Docker,DevOps,26,210
+2027-01-01,ETL/ELT,Concept,40,210
+2027-01-01,Excel,BI,13,210
+2027-01-01,GCP,Cloud,34,210
+2027-01-01,Git,DevOps,46,210
+2027-01-01,Java,Language,14,210
+2027-01-01,JavaScript,Language,13,210
+2027-01-01,Kafka,Data platform,25,210
+2027-01-01,Kubernetes,DevOps,36,210
+2027-01-01,Linux,DevOps,12,210
+2027-01-01,Machine learning,Concept,36,210
+2027-01-01,Microsoft Fabric,Data platform,27,210
+2027-01-01,MongoDB,Database,2,210
+2027-01-01,Oracle,Database,3,210
+2027-01-01,PostgreSQL,Database,9,210
+2027-01-01,Power BI,BI,47,210
+2027-01-01,Python,Language,110,210
+2027-01-01,Qlik,BI,8,210
+2027-01-01,SAS,Language,3,210
+2027-01-01,SQL,Language,97,210
+2027-01-01,SQL Server,Database,18,210
+2027-01-01,SSIS,Data platform,2,210
+2027-01-01,Scala,Language,7,210
+2027-01-01,Snowflake,Data platform,18,210
+2027-01-01,Spark,Data platform,33,210
+2027-01-01,Synapse,Data platform,8,210
+2027-01-01,Tableau,BI,6,210
+2027-01-01,Terraform,DevOps,17,210
+2027-01-01,dbt,Data platform,25,210
